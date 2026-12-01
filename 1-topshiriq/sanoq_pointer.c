@@ -1,6 +1,7 @@
 /* 10-variant, 2-masala: natijani chaqiruvchi bergan buferga yozish (pointerlar) */
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <errno.h>
 #include <limits.h>
 
@@ -15,6 +16,14 @@ int son_oqi(int *natija)
 
     if (fgets(satr, sizeof satr, stdin) == NULL)
         return 0;
+
+    /* satr buferga sig'magan bo'lsa, qoldig'ini tashlab, rad etamiz */
+    if (strchr(satr, '\n') == NULL && !feof(stdin)) {
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF)
+            ;
+        return 0;
+    }
 
     errno = 0;
     x = strtol(satr, &oxiri, 10);
